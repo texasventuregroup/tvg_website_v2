@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   // PostHog reverse proxy so analytics are not blocked by ad blockers
   async rewrites() {
     return [
+      // NYC winter trip app: a self-contained, password-protected page in public/nyc
+      { source: '/nyc', destination: '/nyc/index.html' },
+      { source: '/nyc/', destination: '/nyc/index.html' },
       {
         source: '/ingest/static/:path*',
         destination: 'https://us-assets.i.posthog.com/static/:path*',
